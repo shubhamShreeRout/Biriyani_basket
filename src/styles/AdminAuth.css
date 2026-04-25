@@ -1,0 +1,241 @@
+.admin-auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.auth-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.auth-header {
+    margin-bottom: 30px;
+}
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.auth-header h2 {
+    font-size: 28px;
+    color: #333;
+    margin: 0;
+    font-weight: 700;
+}
+
+.auth-header p {
+    color: #999;
+    margin: 10px 0 0 0;
+    font-size: 14px;
+}
+
+.pin-display {
+    margin: 40px 0;
+}
+
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pin-dot {
+    font-size: 30px;
+    color: #ddd;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.pin-dot.filled {
+    color: #667eea;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    transform: scale(1.1);
+}
+
+.error-message {
+    background: #ffe6e6;
+    color: #c33;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 20px;
+    border-left: 4px solid #f5576c;
+}
+
+.error-message.locked {
+    background: #fff3cd;
+    color: #856404;
+    border-left-color: #ffc107;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pin-key {
+    background: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pin-key:hover:not(:disabled) {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.pin-key:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.pin-key:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.clear-key {
+    grid-column: 1;
+    background: #ffe6e6;
+    border-color: #ffb3b3;
+    color: #c33;
+    font-size: 13px;
+}
+
+.clear-key:hover:not(:disabled) {
+    background: #f5576c;
+    color: white;
+    border-color: #f5576c;
+}
+
+.backspace-key {
+    grid-column: 3;
+    background: #fff3cd;
+    border-color: #ffc107;
+    color: #856404;
+    font-size: 13px;
+}
+
+.backspace-key:hover:not(:disabled) {
+    background: #ffc107;
+    color: white;
+    border-color: #ffc107;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.security-note {
+    color: #999;
+    font-size: 12px;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 25px;
+    }
+
+    .lock-icon {
+        font-size: 40px;
+    }
+
+    .auth-header h2 {
+        font-size: 24px;
+    }
+
+    .pin-dots {
+        gap: 10px;
+    }
+
+    .pin-dot {
+        width: 35px;
+        height: 35px;
+        font-size: 24px;
+    }
+
+    .pin-key {
+        padding: 12px;
+        font-size: 18px;
+    }
+
+    .submit-btn {
+        padding: 14px;
+        font-size: 15px;
+    }
+}
