@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🍛 Biryani Basket CEO Polling App — Premium Edition
 
 A powerful, secure polling application for leadership elections with advanced analytics, PIN-protected admin portal, and professional-grade features. Enterprise-ready with zero backend requirements.
@@ -264,3 +265,7 @@ netlify deploy --prod --dir=dist
 
 **Built with ❤️ for Biryani Basket Team**
 
+=======
+# Biriyani_basket
+biriyani basket polling code
+>>>>>>> 93b3fc61ea9b3e53c0fab29019f80e5b0da11683
